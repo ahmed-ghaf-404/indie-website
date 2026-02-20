@@ -3,21 +3,24 @@ import CalendarWidget from "./home/CalendarWidget";
 import TodoCard from "./home/TodoCard";
 import JournalCard from "./home/JournalCard";
 import WelcomeMessage from "./home/WelcomeMessage";
+import Navbar from "./home/Navbar";
 
 function App() {
   return (
     <div className="background">
       <div className="container">
         
-        <div className="header">Home Header</div>
-
+        <div className="header">
+          <div className="navi-bar">
+            <Navbar></Navbar>
+          </div>
+        </div>
 
         <div className="left">
           <div className="panel-content-left">
             <CalendarWidget/>
           </div>
         </div>
-
 
         <div className="main">
           <div className="panel-content-main">
@@ -30,16 +33,16 @@ function App() {
           <div className="panel-content-right">
 
             <JournalCard
-              author="Rinara"
-              time="2 days ago"
-              text="happy to see many people holding flowers today"
+              author="Choco"
+              time="999 years ago"
+              text="Ai wa ne"
             />
 
             <TodoCard
               items={[
-                "digital ita bag",
-                "some shrines",
-                "stationery collection"
+                "Build cool site",
+                "Play tasty lick",
+                "Sacrifice my Queen"
               ]}
             />
 
