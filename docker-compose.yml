@@ -9,7 +9,7 @@ networks:
 
 srvices:
   react-app:
-    build: ./indie-blog
+    build: ./react-frontend
     container_name: react
     ports:
       - "3000:3000"
