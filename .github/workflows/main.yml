@@ -103,7 +103,7 @@ jobs:
             python3 -m venv --upgrade-deps fastapi/venv
           fi
           source fastapi/venv/bin/activate
-          pip freeze > requirements.txt
+          pip freeze > fastapi/requirements.txt
           pip install -r fastapi/requirements.txt
 
           docker-compose up -d --build --remove-orphans
