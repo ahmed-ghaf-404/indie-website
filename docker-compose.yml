@@ -7,9 +7,9 @@ networks:
     driver: bridge
 
 
-services:
+srvices:
   react-app:
-    build: ./indie-blog
+    build: ./react-frontend
     container_name: react
     ports:
       - "3000:3000"
@@ -26,8 +26,6 @@ services:
       - "8000"
     networks:
       - backend
-    volumes:
-      - ./fastapi:/app
     env_file:
       - ./fastapi/.env
     command: uvicorn main:app --host 0.0.0.0 --port 8000
