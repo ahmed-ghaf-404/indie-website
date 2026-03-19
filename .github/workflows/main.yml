@@ -53,7 +53,7 @@ jobs:
       # Deploy locally on Pi (no SSH needed)
       - name: Deploy locally
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie-website
+          cd ${{ secrets.PI_APP_PATH }}/indie_website
           git fetch --all
           git reset --hard origin/${{ github.ref_name }}
       
