@@ -53,12 +53,27 @@ jobs:
       # Deploy locally on Pi (no SSH needed)
       - name: Deploy locally
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website
-          git pull origin ${{ github.ref_name }}
-          source ${{ secrets.PI_APP_PATH }}/fastapi/venv/bin/activate
-          pip install -r requirements.txt
-          rm -rf ${{ secrets.PI_APP_PATH }}/react-frontend/build
-          cp -r ${{ secrets.PI_APP_PATH }}/react-frontend/build ${{ secrets.PI_APP_PATH }}/react-frontend/build
-          rm -rf ${{ secrets.PI_APP_PATH }}/admin-portal/build
-          cp -r ${{ secrets.PI_APP_PATH }}/admin-portal/build ${{ secrets.PI_APP_PATH }}/admin-portal/build
-          docker-compose up -d --build
+          cd ${{ secrets.PI_APP_PATH }}/indie-website
+          git fetch --all
+          git reset --hard origin/${{ github.ref_name }}
+      
+          # Backend venv
+          if [ ! -d "fastapi/venv" ]; then
+            python -m venv fastapi/venv
+          fi
+          source fastapi/venv/bin/activate
+          pip install -r fastapi/requirements.txt
+      
+          # Frontend build (React)
+          cd react-frontend
+          npm install
+          npm run build
+      
+          # Admin portal build
+          cd ../admin-portal
+          npm install
+          npm run build
+      
+          # Return to root and rebuild containers
+          cd ../
+          docker-compose up -d --build --remove-orphans
