@@ -19,10 +19,14 @@ jobs:
           node-version: 20
 
       - name: Install frontend dependencies
-        run: npm install
+        run: |
+          cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
+          npm install
 
       - name: Build frontend
-        run: npm run build
+        run: |
+          cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
+          npm run build
 
       # Python setup
       - name: Set up Python
@@ -32,13 +36,14 @@ jobs:
 
       - name: Install backend dependencies
         run: |
+          cd ${{ secrets.PI_APP_PATH }}/indie_website/fastapi
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       # Deploy locally on Pi (no SSH needed)
       - name: Deploy locally
         run: |
-          cd ${{ secrets.PI_APP_PATH }}
+          cd ${{ secrets.PI_APP_PATH }}/indie_website
           git pull origin ${{ github.ref_name }}
           source venv/bin/activate
           pip install -r requirements.txt
