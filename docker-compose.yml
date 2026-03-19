@@ -7,7 +7,7 @@ networks:
     driver: bridge
 
 
-srvices:
+services:
   react-app:
     build: ./react-frontend
     container_name: react
@@ -18,12 +18,21 @@ srvices:
       - backend
     restart: unless-stopped
 
+  admin-portal:
+    build: ./admin-portal
+    container_name: admin-portal
+    ports: 
+      - "3001:3001"
+    networks:
+      - frontend
+      - backend
+    restart: unless-stopped
 
   fastapi:
     build: ./fastapi
     container_name: fastapi
-    expose:
-      - "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
     networks:
       - backend
     env_file:

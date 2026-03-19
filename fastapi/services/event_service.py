@@ -14,15 +14,15 @@ class EventService:
     def get_event(self, id: int) -> Event | None:
         return self._db.query(Event).filter(Event.id == id).first()
 
-    def create_event(self, name:str, date: datetime) -> Event:
-        event = Event(name = name, date = date)
+    def create_event(self, name:str, date: datetime, description:str) -> Event:
+        event = Event(name = name, date = date, description = description)
         self._db.add(event)
         self._db.commit()
         self._db.refresh(event)
 
         return event
 
-    def update_event(self, id: int, name: str, date: datetime) -> Event | None:
+    def update_event(self, id: int, name: str, date: datetime, description: str) -> Event | None:
         event = self.get_event(id)
 
         if not event:
@@ -30,6 +30,8 @@ class EventService:
         
         event.name = name
         event.date = date
+        event.description = description
+
         self._db.commit()
         self._db.refresh(event)
         
