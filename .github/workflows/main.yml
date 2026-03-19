@@ -1,14 +1,17 @@
+name: Build & Deploy to Pi
+
 on:
   push:
     branches:
       - "release/*"
-jobs:
-  build:
-    runs-on: ubuntu-latest
 
+jobs:
+  build-deploy:
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v3
 
+      # Node setup
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
@@ -20,6 +23,7 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      # Python setup
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
@@ -29,22 +33,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      
-      - name: Deploy to Raspberry Pi
-        uses: appleboy/ssh-action@v0.1.7
-        with:
-          host: ${{ secrets.PI_HOST }}
-          username: ${{ secrets.PI_USER }}
-          key: ${{ secrets.PI_SSH_KEY }}
-          port: 22
-          script: |
-            cd ~/myapp
-            git pull origin ${{ github.ref_name }}
-            # Optionally rebuild backend
-            source venv/bin/activate
-            pip install -r requirements.txt
-            # Optionally rebuild frontend if served via static files
-            rm -rf frontend/build
-            cp -r /home/pi/frontend/build ./frontend/build
-            # Restart services
-            docker-compose up -d --build
+
+      # Deploy locally on Pi (no SSH needed)
+      - name: Deploy locally
+        run: |
+          cd ${{ secrets.PI_APP_PATH }}
+          git pull origin ${{ github.ref_name }}
+          source venv/bin/activate
+          pip install -r requirements.txt
+          rm -rf frontend/build
+          cp -r frontend/build ./frontend/build
+          docker-compose up -d --build
