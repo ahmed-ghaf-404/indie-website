@@ -97,10 +97,10 @@ jobs:
 
           # Backend venv
           if [ ! -d "fastapi/venv" ]; then
-            python -m venv fastapi/venv
+            python3 -m venv fastapi/venv
           else
             # Ensure venv uses system libs (optional)
-            python -m venv --upgrade-deps fastapi/venv
+            python3 -m venv --upgrade-deps fastapi/venv
           fi
           source fastapi/venv/bin/activate
           pip install -r fastapi/requirements.txt
