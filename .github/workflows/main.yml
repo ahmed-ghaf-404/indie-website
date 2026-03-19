@@ -103,18 +103,7 @@ jobs:
             python3 -m venv --upgrade-deps fastapi/venv
           fi
           source fastapi/venv/bin/activate
+          pip freeze > requirements.txt
           pip install -r fastapi/requirements.txt
 
-          # Frontend build (React)
-          cd react-frontend
-          npm install
-          npm run build
-
-          # Admin portal build
-          cd ../admin-portal
-          npm install
-          npm run build
-
-          # Return to root and rebuild containers
-          cd ../
           docker-compose up -d --build --remove-orphans
