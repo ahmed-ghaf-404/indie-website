@@ -7,12 +7,25 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-deploy:
+  # -----------------------------
+  # Checkout stage (always first)
+  # -----------------------------
+  checkout:
     runs-on: self-hosted
+    outputs:
+      commit_ref: ${{ steps.get_ref.outputs.ref }}
     steps:
       - uses: actions/checkout@v3
+        id: get_ref
 
-      # Node setup
+  # -----------------------------
+  # Frontend build stage
+  # -----------------------------
+  build-frontend:
+    runs-on: self-hosted
+    needs: checkout
+    continue-on-error: false # if frontend fails, stop this job
+    steps:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
@@ -28,6 +41,19 @@ jobs:
           cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
           npm run build
 
+  # -----------------------------
+  # Admin portal build stage
+  # -----------------------------
+  build-admin:
+    runs-on: self-hosted
+    needs: checkout
+    continue-on-error: true # optional: if admin build fails, continue with deploy
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
       - name: Install Admin Portal dependencies
         run: |
           cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
@@ -38,7 +64,13 @@ jobs:
           cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
           npm run build
 
-      # Python setup
+  # -----------------------------
+  # Backend setup stage
+  # -----------------------------
+  build-backend:
+    runs-on: self-hosted
+    needs: checkout
+    steps:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
@@ -50,30 +82,36 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # Deploy locally on Pi (no SSH needed)
+  # -----------------------------
+  # Deploy stage
+  # -----------------------------
+  deploy:
+    runs-on: self-hosted
+    needs: [build-frontend, build-admin, build-backend]
+    steps:
       - name: Deploy locally
         run: |
           cd ${{ secrets.PI_APP_PATH }}/indie_website
           git fetch --all
           git reset --hard origin/${{ github.ref_name }}
-      
+
           # Backend venv
           if [ ! -d "fastapi/venv" ]; then
             python -m venv fastapi/venv
           fi
           source fastapi/venv/bin/activate
           pip install -r fastapi/requirements.txt
-      
+
           # Frontend build (React)
           cd react-frontend
           npm install
           npm run build
-      
+
           # Admin portal build
           cd ../admin-portal
           npm install
           npm run build
-      
+
           # Return to root and rebuild containers
           cd ../
           docker-compose up -d --build --remove-orphans
