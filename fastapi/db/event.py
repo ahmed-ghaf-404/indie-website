@@ -9,3 +9,4 @@ class Event(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String, index=True)
     date: Mapped[datetime] = mapped_column(DateTime)
+    description: Mapped[str] = mapped_column(String, index=True)
