@@ -28,6 +28,16 @@ jobs:
           cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
           npm run build
 
+      - name: Install Admin Portal dependencies
+        run: |
+          cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
+          npm install
+
+      - name: Build Admin Portal
+        run: |
+          cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
+          npm run build
+
       # Python setup
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -45,8 +55,10 @@ jobs:
         run: |
           cd ${{ secrets.PI_APP_PATH }}/indie_website
           git pull origin ${{ github.ref_name }}
-          source venv/bin/activate
+          source fastapi/venv/bin/activate
           pip install -r requirements.txt
-          rm -rf frontend/build
-          cp -r frontend/build ./frontend/build
+          rm -rf react-frontend/build
+          cp -r react-frontend/build ./react-frontend/build
+          rm -rf admin-portal/build
+          cp -r admin-portal/build ./admin-portal/build
           docker-compose up -d --build
