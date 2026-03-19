@@ -55,10 +55,10 @@ jobs:
         run: |
           cd ${{ secrets.PI_APP_PATH }}/indie_website
           git pull origin ${{ github.ref_name }}
-          source ./fastapi/venv/bin/activate
+          source ${{ secrets.PI_APP_PATH }}/fastapi/venv/bin/activate
           pip install -r requirements.txt
-          rm -rf ./react-frontend/build
-          cp -r ./react-frontend/build ./react-frontend/build
-          rm -rf ./admin-portal/build
-          cp -r ./admin-portal/build ./admin-portal/build
+          rm -rf ${{ secrets.PI_APP_PATH }}/react-frontend/build
+          cp -r ${{ secrets.PI_APP_PATH }}/react-frontend/build ${{ secrets.PI_APP_PATH }}/react-frontend/build
+          rm -rf ${{ secrets.PI_APP_PATH }}/admin-portal/build
+          cp -r ${{ secrets.PI_APP_PATH }}/admin-portal/build ${{ secrets.PI_APP_PATH }}/admin-portal/build
           docker-compose up -d --build
