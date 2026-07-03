@@ -42,13 +42,16 @@
 
 /* Shared panel styling */
 .left,
-.main,
 .right {
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow: hidden;
+}
 
+.left,
+.main,
+.right {
   border: 3px solid black;
   box-shadow: 4px 4px 0 black;
 
@@ -79,6 +82,11 @@
 
 .main {
   background: rgba(200, 255, 0, 0.75);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;   /* important */
+  overflow: hidden;
 }
 
 .right {
@@ -117,5 +125,14 @@
   padding: 10px;
 
   width: 100%;
+}
+
+.panel-content-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: stretch;      /* allow full height */
+  overflow-y: auto;
+  min-height: 0;             /* important for grid layouts */
 }
 

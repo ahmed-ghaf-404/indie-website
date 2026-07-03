@@ -4,6 +4,9 @@ import TodoCard from "./home/TodoCard";
 import JournalCard from "./home/JournalCard";
 import WelcomeMessage from "./home/WelcomeMessage";
 import Navbar from "./home/Navbar";
+import { Route, Routes } from "react-router-dom";
+import Blog from "./pages/blog/Blog";
+import About from "./pages/About";
 
 function App() {
   return (
@@ -12,7 +15,7 @@ function App() {
         
         <div className="header">
           <div className="navi-bar">
-            <Navbar></Navbar>
+            <Navbar/>
           </div>
         </div>
 
@@ -24,7 +27,11 @@ function App() {
 
         <div className="main">
           <div className="panel-content-main">
-            <WelcomeMessage/>
+             <Routes>
+                <Route path="/" element={<WelcomeMessage/>}/>
+                <Route path="/blog" element={<Blog/>}/>
+                <Route path="/about" element={<About/>}/>
+              </Routes>
           </div>
         </div>
 

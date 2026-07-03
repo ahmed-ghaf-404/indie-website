@@ -12,7 +12,7 @@ export default function Navbar() {
                 <Link to="/about">About</Link > 
             </li>
             <li>
-                <Link to="/kys">something</Link > 
+                <Link to="/">something</Link > 
             </li>
         </ul>
     </nav>

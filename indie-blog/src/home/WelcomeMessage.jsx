@@ -1,4 +1,3 @@
-import CalendarWidget from "./CalendarWidget";
 
 const WelcomeMessage = () => {
     return <div>
