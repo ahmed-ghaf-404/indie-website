@@ -1,0 +1,27 @@
+.about-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.about-card {
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border: 1px solid #333;
+  border-radius: 16px;
+  /* background: #111; */
+}
+
+.about-card h1 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.about-card p {
+  line-height: 1.7;
+  color: #2c0808;
+  margin-bottom: 0.75rem;
+}
+.about-page {
+  width: 100%;
+}

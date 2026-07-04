@@ -1,16 +1,22 @@
-FROM node:20-slim
+FROM node:22-slim AS build
 
 WORKDIR /app
 
-# Copy package files and install dependencies
-COPY package*.json ./
+COPY package.json package-lock.json ./
+
 RUN npm install
 
 COPY . .
 
 RUN npm run build
 
-RUN npm install -g serve
+FROM node:22-slim
+
+WORKDIR /app
+
+RUN npm install --global serve
+
+COPY --from=build /app/dist ./dist
 
 EXPOSE 3000
 

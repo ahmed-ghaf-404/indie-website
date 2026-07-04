@@ -1,0 +1,128 @@
+.background {
+  width: 100%;
+  min-height: 100vh;
+  padding: 4vh 4vw;
+  background-image: url("https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif");
+  background-repeat: repeat;
+  font-family: "Courier New", monospace;
+}
+
+.site-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2.5fr) minmax(220px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  min-height: 92vh;
+}
+
+.site-header {
+  grid-column: 1 / -1;
+  padding: 18px;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 210, 0, 0.9),
+    rgba(255, 120, 0, 0.9)
+  );
+  border: 3px solid black;
+  box-shadow: 4px 4px 0 black;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid black;
+  box-shadow: 4px 4px 0 black;
+  backdrop-filter: blur(6px);
+}
+
+.panel-title {
+  width: 100%;
+  padding: 6px;
+  background: black;
+  color: #00ffff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.panel--left {
+  background: rgba(0, 200, 255, 0.75);
+}
+
+.panel--main {
+  background: rgba(200, 255, 0, 0.75);
+}
+
+.panel--right {
+  background: rgba(255, 150, 200, 0.75);
+}
+
+.panel-content {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.panel-content--left {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px;
+}
+
+.panel-content--main {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.panel-content--right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 10px;
+}
+
+.panel-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: black;
+}
+
+.home-page {
+  width: 100%;
+  padding: 2rem;
+}
+
+.home-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .background {
+    padding: 20px;
+  }
+
+  .site-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .site-header {
+    grid-column: 1;
+  }
+}
