@@ -6,19 +6,19 @@ import "../../styles/calendar-widget.css";
 export default function CalendarWidget() {
   const [date, setDate] = useState(new Date());
 
+  const monthYear = date.toLocaleString("en-US", {
+    month: "long",
+  }) + " '" + date.getFullYear().toString().slice(-2);
+
   return (
     <div className="home-calendar-card">
+      <h3 className="calendar-title">{monthYear}</h3>
+
       <Calendar
+        showNavigation={false}
         onChange={setDate}
         value={date}
-        formatMonthYear={(locale, currentDate) => {
-          const month = currentDate.toLocaleString(locale, { month: "short" });
-          const year = currentDate.getFullYear().toString().slice(-2);
-          return `${month} '${year}`;
-        }}
       />
-      <p>Next Event:</p>
-      <p>(WIP) {date.toDateString()}</p>
     </div>
   );
 }
