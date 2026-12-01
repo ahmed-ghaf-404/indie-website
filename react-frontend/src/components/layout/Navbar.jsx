@@ -3,7 +3,8 @@ import "../../styles/navbar.css";
 
 const links = [
   { to: "/", label: "Home", end: true },
-  { to: "/blog", label: "Blog" },
+  { to: "/journal", label: "Journal" },
+  { to: "/album", label: "Album" },
   { to: "/about", label: "About" },
 ];
 

@@ -1,8 +1,18 @@
 function PanelContent({ variant, children }) {
   return (
     <>
-      <div className="panel-title">widget</div>
-      <div className={`panel-content panel-content--${variant}`}>{children}</div>
+      <div className="panel-title">
+        {
+          {
+            left: "contents & calendar",
+            main: "the notebook",
+            right: "random things",
+          }[variant]
+        }
+      </div>
+      <div className={`panel-content panel-content--${variant}`}>
+        {children}
+      </div>
     </>
   );
 }

@@ -1,24 +1,18 @@
-freeze:
-	fastapi/venv/bin/python -m pip freeze > fastapi/requirements.txt
-	echo "requirements.txt updated"
+COMPOSE ?= docker compose
+PYTHON ?= python3
 
-install:
-	fastapi/venv/bin/python -m pip install -r fastapi/requirements.txt
-
-# Up Docker Compose
+.PHONY: up build down logs test check-config
 up:
-	podman compose up -d
-
-up build:
-	podman compose up -d --build
-
-# Down Docker Compose
+	$(COMPOSE) up -d --wait
+build:
+	$(COMPOSE) up -d --build --wait
 down:
-	podman compose down
-
-# backup db
-backup db:
-	mv fastapi/db/web.db fastapi/db/web.db.bk
-
-recompose frontend:
-	docker-compose up -d --build react-app
+	$(COMPOSE) down
+logs:
+	$(COMPOSE) logs -f --tail=100
+test:
+	cd react-frontend && npm test && npm run build
+	cd admin-portal && npm run build
+	$(PYTHON) -m unittest discover -s fastapi/tests -v
+check-config:
+	$(COMPOSE) config --quiet

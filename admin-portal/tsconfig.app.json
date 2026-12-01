@@ -18,6 +18,8 @@
 
     /* Linting */
     "strict": true,
+    "allowJs": true,
+    "checkJs": false,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,

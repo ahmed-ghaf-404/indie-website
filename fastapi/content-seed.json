@@ -1,0 +1,53 @@
+{
+  "revision": 0,
+  "journal": [
+    {
+      "slug": "ssh-better-initials",
+      "title": "SSH Better Initials",
+      "date": "2026-02-20",
+      "excerpt": "Can I write a script that deploys this website and increase releases and versions? Never done that shit seriously... Releasing bugs into prod, HERE I COME!",
+      "body": "Can I write a script that deploys this website and increase releases and versions? Never done that shit seriously... Releasing bugs into prod, HERE I COME! (PS.If you see this it was deployed via ssh motherfucker)",
+      "draft": false
+    },
+    {
+      "slug": "dirty-coding",
+      "title": "Dirty Coding",
+      "date": "2026-02-20",
+      "excerpt": "I might not have built this in nvim or using pure humanism. This is built on ReactJs (not even .tsx) assisted by AI using beta vscode (FUCK MICROSOFT).",
+      "body": "I might not have built this in nvim or using pure humanism. This is built on ReactJs (not even .tsx) assisted by AI using beta vscode (FUCK MICROSOFT). I make things look the way they are. AI might not be creator, but I am.",
+      "draft": false
+    },
+    {
+      "slug": "bad-moon-coding",
+      "title": "Bad Moon Coding",
+      "date": "2026-02-19",
+      "excerpt": "New moon. Again moon. Why moon? The cycle repeats and I sink deep into unwanted thoughts.",
+      "body": "New moon. Again moon. Why moon? The cycle repeats and I sink deep into unwanted thoughts. I wish I had a gun. Just like the Nirvana song.",
+      "draft": false
+    }
+  ],
+  "todos": [
+    {
+      "id": "initial-0",
+      "text": "Build cool site",
+      "done": false
+    },
+    {
+      "id": "initial-1",
+      "text": "Play tasty lick",
+      "done": false
+    },
+    {
+      "id": "initial-2",
+      "text": "Sacrifice my Queen",
+      "done": false
+    }
+  ],
+  "note": {
+    "author": "Choco",
+    "time": "999 years ago",
+    "text": "Ai wa ne"
+  },
+  "home": "# Into The Void, Hello;World\n\nChocoRoku is my internet persona/alter ego, but you can call me Choco. This website is my personal record of the words I speak into the void.\n\nMy mind is always racing with random thoughts that people might not appreciate at that particular moment. I cherish those and would like them recorded no matter how trivial or seemingly stupid; they are me.\n\nMy words tend to be misinterpreted, but I refuse to give up my righ to expression!\n\n## Welcome again!\n\nAll are welcome to view my shared thoughts and moments. Our thoughts, beliefs, and lifestyles differ, but we are of the same creation.\n\nOur differences make us unique and that interests me.\n\n***Become [Pnuema!](https://en.wikipedia.org/wiki/Pneuma_(song))***\n\n## And then? What to expect?\n\nHere I share everything and everything that interests me. More can be found on the **About Page.**\n\nExpect to learn more about *the random life of Choco.* This site is mostly read-only. **BUTT,** if you would like to share something or write to me, *please* check out my **Contact Me Page. NOT YET IMPLEMENTED**\n\n### Note:\n\nThis page is still under construction! Thanks for your patience\n\n![fun GIF](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHp3dHpkdWF5ODRoOXdqMG1odGZlZ3djcnhnYTBpM2tpb3ZiMGFnbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/6HqQWmuTQheEidhVE9/giphy.gif)\n\n![fun GIF](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjlmMThwODNueDZzbXE0YnYxczc4MzdqODB0MWJ5YmNwNHUyOGxwbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/AMy1qXeYGd66HrMMZ6/giphy.gif)\n\n![fun GIF](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm1kaWp4M2ExcHM5ZGdlNHI3M2pjcjN3eG42NHc0d3lxenJocTZhaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/rOxrXog87oEavElaSM/giphy.gif)",
+  "about": "# About This Page\n\nChoco's personal page with no limits to how cringe this will be. Posts here include tech, games, anime, language learning, and any weird hobbies I adopt.\n\n# About The Owner\n\nIAMNOTAHUMANBEING. I'm an organism that refuses to stop growing. Seriously though... I grew up in a rural desert farming region. I traveled a bit around the world, and made some awesome friends. If you want to be friends with me, feel free to shoot me an email. I don't bite :3"
+}

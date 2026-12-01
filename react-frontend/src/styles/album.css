@@ -1,0 +1,120 @@
+.album-page {
+  width: 100%;
+  padding: 1.5rem;
+  background: #e9e1d4;
+  color: #483f40;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.album-header {
+  border-bottom: 3px double #a69b95;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.album-header h1 {
+  font:
+    2.5rem/1.2 "Vintage Simple",
+    monospace;
+  color: #74546d;
+  margin: 0.4rem 0;
+}
+.album-eyebrow {
+  color: #315e63;
+  font-size: 0.875rem;
+  margin: 0;
+}
+.album-header > p:last-child {
+  font-size: 0.875rem;
+}
+.album-page button {
+  cursor: pointer;
+  background: #faf5e8;
+  color: #315e63;
+  border: 2px outset #b7a994;
+  padding: 0.3rem 0.5rem;
+  margin: 0.4rem 0.4rem 0 0;
+  font-size: 0.875rem;
+}
+.album-page button:active {
+  border-style: inset;
+}
+.album-page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.album-page :focus-visible {
+  outline: 2px dashed #74546d;
+  outline-offset: 3px;
+}
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+.album-entry {
+  padding: 0.7rem 0.7rem 1rem;
+  border: 1px solid #b6ada4;
+  background: #faf7ed;
+  box-shadow: 3px 3px 0 #bfb7ad;
+}
+.album-entry:nth-child(3n + 2) {
+  background: #f0e4e5;
+}
+.album-entry:nth-child(3n) {
+  background: #e5ebe0;
+}
+.album-entry h2 {
+  font:
+    1.5rem/1.2 "Vintage Simple",
+    monospace;
+  color: #74546d;
+  margin: 0.8rem 0 0.3rem;
+}
+.album-entry time {
+  font-size: 0.875rem;
+  color: #625c55;
+}
+.album-photo-set img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #ded8ce;
+}
+.album-photo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem;
+  font-size: 0.875rem;
+  margin-top: 0.3rem;
+}
+.album-photo-nav button {
+  margin: 0;
+  padding: 0.2rem;
+}
+.album-caption {
+  white-space: pre-wrap;
+  font-size: 0.875rem;
+}
+.album-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px dashed #a69b95;
+  background: #faf5e8;
+}
+.album-empty h2 {
+  font:
+    1.7rem "Vintage Simple",
+    monospace;
+  color: #74546d;
+}
+.album-page a {
+  color: #315e63;
+}
+@media (max-width: 600px) {
+  .album-page {
+    padding: 1rem;
+  }
+}

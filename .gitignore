@@ -69,3 +69,20 @@ docker-compose.override.*.yml
 # Git
 # ======
 .git
+# Uploaded album media and local database
+fastapi/data/
+!fastapi/.env.example
+
+# Local caches, editor files and database sidecars
+.venv/
+.DS_Store
+*.tsbuildinfo
+*.db.*
+*.sqlite3-*
+.ruff_cache/
+
+# Persistent VPS deployment configuration and releases
+shared/
+releases/
+current
+caddy.env

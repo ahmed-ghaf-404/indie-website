@@ -5,7 +5,7 @@
 
   position: relative;
 
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
   font-family: "Courier New", monospace;
   color: #6b3f2c;
 
@@ -46,6 +46,10 @@
 }
 
 @keyframes floatyCard {
-  from { transform: rotate(-0.3deg); }
-  to { transform: rotate(0.3deg); }
+  from {
+    transform: rotate(-0.3deg);
+  }
+  to {
+    transform: rotate(0.3deg);
+  }
 }

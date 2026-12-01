@@ -1,109 +1,56 @@
-name: Build & Deploy to Pi
+name: Validate and deploy to VPS
 
 on:
   push:
-    branches:
-      - "release/*"
+    branches: ["release/*"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: indie-website-deploy
+  cancel-in-progress: false
+
 jobs:
-  # -----------------------------
-  # Checkout stage (always first)
-  # -----------------------------
-  checkout:
-    runs-on: self-hosted
-    outputs:
-      commit_ref: ${{ steps.get_ref.outputs.ref }}
+  validate-and-deploy:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-        id: get_ref
-
-  # -----------------------------
-  # Frontend build stage
-  # -----------------------------
-  build-frontend:
-    runs-on: self-hosted
-    needs: checkout
-    continue-on-error: false # if frontend fails, stop this job
-    steps:
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
         with:
-          node-version: 20
-
-      - name: Install frontend dependencies
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            react-frontend/package-lock.json
+            admin-portal/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check public frontend
+        working-directory: react-frontend
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
-          npm install
-
-      - name: Build frontend
-        run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
+          npm ci --no-audit --no-fund
+          npm test
           npm run build
-
-  # -----------------------------
-  # Admin portal build stage
-  # -----------------------------
-  build-admin:
-    runs-on: self-hosted
-    needs: checkout
-    continue-on-error: true # optional: if admin build fails, continue with deploy
-    steps:
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 20
-
-      - name: Install Admin Portal dependencies
+      - name: Check admin portal
+        working-directory: admin-portal
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
-          npm install
-
-      - name: Build Admin Portal
-        run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
+          npm ci --no-audit --no-fund
           npm run build
-
-  # -----------------------------
-  # Backend setup stage
-  # -----------------------------
-  build-backend:
-    runs-on: self-hosted
-    needs: checkout
-    steps:
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: 3.11
-
-      - name: Install backend dependencies
+      - name: Check API
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/fastapi
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-  # -----------------------------
-  # Deploy stage
-  # -----------------------------
-  deploy:
-    runs-on: self-hosted
-    needs: [build-frontend, build-admin, build-backend]
-    steps:
-      - name: Deploy locally
-        run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website
-          git fetch --all
-          git reset --hard origin/${{ github.ref_name }}
-
-          # Backend venv
-          if [ ! -d "fastapi/venv" ]; then
-            python3 -m venv fastapi/venv
-          else
-            # Ensure venv uses system libs (optional)
-            python3 -m venv --upgrade-deps fastapi/venv
-          fi
-          source fastapi/venv/bin/activate
-          pip freeze > fastapi/requirements.txt
-          pip install -r fastapi/requirements.txt
-
-          docker-compose up -d --build --remove-orphans
+          python -m pip install -r fastapi/requirements-dev.txt
+          python -m unittest discover -s fastapi/tests -v
+      - name: Deploy validated source to VPS over SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
+          VPS_COMPOSE_PROJECT: ${{ vars.VPS_COMPOSE_PROJECT || 'indie_website' }}
+        run: bash scripts/deploy-vps.sh

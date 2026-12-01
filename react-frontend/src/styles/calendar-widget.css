@@ -35,12 +35,6 @@
   box-sizing: border-box;
   text-align: center;
   font-family: "Vintage Simple", cursive;
-
-  transition: transform 0.15s ease;
-}
-
-.home-calendar-card:hover {
-  transform: translate(-2px, -2px);
 }
 
 .home-calendar-card::after {
