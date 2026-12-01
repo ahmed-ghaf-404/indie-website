@@ -80,3 +80,9 @@ fastapi/data/
 *.db.*
 *.sqlite3-*
 .ruff_cache/
+
+# Persistent VPS deployment configuration and releases
+shared/
+releases/
+current
+caddy.env

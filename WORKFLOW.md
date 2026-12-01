@@ -149,3 +149,60 @@ API_ENV_FILE=/opt/indie-website/shared/fastapi.env docker compose -p indie_websi
 For rollback, choose a previous `releases/<commit>` folder and rebuild/start it
 using the same `API_ENV_FILE` and Compose project name. Content remains in the
 shared volume; back it up separately from release source folders.
+
+## Existing external Caddy
+
+Use only docker-compose.yml when starting this app. Keep HTTPS configuration
+in the existing external Caddy installation. The deployment script does not
+start or manage Caddy and does not read shared/caddy.env.
+
+For Caddy running as a host service, the site block is:
+
+```caddyfile
+blog.chocodojo.tech {
+    reverse_proxy 127.0.0.1:3000
+}
+```
+
+Merge this into the external configuration; do not overwrite other sites.
+If Caddy runs in a separate Docker stack, connect it through the external `caddy_net`
+network and proxy to indie-journal:3000 instead. Localhost inside a container refers
+to that container. Keep admin and API out of the public proxy.
+
+Manual app startup from the release directory:
+
+```sh
+export API_ENV_FILE=/your/deployment/path/shared/fastapi.env
+docker compose -p indie_website -f docker-compose.yml up -d --build --wait
+```
+
+Use your real path and the same Compose project name as GitHub deployment.
+
+## Existing shared Caddy network
+
+The chess and proxy stacks already use external network `caddy_net`. The journal
+frontend joins that same network with the stable alias `indie-journal`. Admin
+and FastAPI stay off this shared network. No new proxy network is required.
+Deployment stops with a clear error if `caddy_net` is missing.
+
+Keep the existing chess and proxy network declarations. In the external Caddyfile,
+use this journal block and preserve every other site:
+
+```caddyfile
+journal.chocodojo.tech {
+    reverse_proxy indie-journal:3000
+}
+```
+
+After deploying the journal changes, validate and reload the external Caddyfile:
+
+```sh
+docker exec proxy-caddy-1 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+docker exec proxy-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+docker exec proxy-caddy-1 wget -qO- http://indie-journal:3000
+```
+
+The last command should return the frontend HTML. Caddy must also belong to
+`caddy_net`, as it does for the existing chess services. Compose automatically
+reattaches the journal's network alias on container recreation. Do not remove
+this shared network during app updates.

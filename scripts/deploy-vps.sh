@@ -56,9 +56,13 @@ set -euo pipefail
 base="$1"; sha="$2"; project="$3"
 cd "$base/releases/$sha"
 export API_ENV_FILE="$base/shared/fastapi.env"
-docker compose --project-name "$project" config --quiet
-docker compose --project-name "$project" build
-docker compose --project-name "$project" up -d --remove-orphans --wait --wait-timeout 180
+compose=(docker compose --project-name "$project" -f docker-compose.yml)
+
+# Shared with the external Caddy stack; only the public frontend joins it.
+docker network inspect caddy_net >/dev/null 2>&1 || { echo "Existing external Caddy network caddy_net is missing. Check the proxy stack first."; exit 1; }
+"${compose[@]}" config --quiet
+"${compose[@]}" build
+"${compose[@]}" up -d --wait --wait-timeout 180
 ln -sfn "$base/releases/$sha" "$base/current"
 printf 'Deployed commit %s; all containers are healthy.\n' "$sha"
 REMOTE

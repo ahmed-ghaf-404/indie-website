@@ -60,3 +60,17 @@ builds images, updates containers, waits for health checks, then updates the
 `current` symlink. It does not reset a server Git checkout or remove data volumes.
 A failed health check reports failure but does not automatically roll back running
 containers. See `WORKFLOW.md` for setup, daily editing and recovery.
+
+## External Caddy HTTPS
+
+HTTPS is managed outside this application stack. Deploy only docker-compose.yml.
+The public app binds to localhost:3000; admin and API remain localhost-only.
+A Caddy service running directly on the VPS can proxy blog.chocodojo.tech to
+127.0.0.1:3000. A Caddy container needs a shared Docker network instead; its
+localhost is not the VPS host. This repository does not start, reload, or replace
+that external proxy. No shared/caddy.env is needed by the deployment script.
+
+The public frontend joins the existing external `caddy_net` network with alias
+`indie-journal`. Caddy should use `reverse_proxy indie-journal:3000`. Deployment
+checks that this existing network is present; it does not alter the proxy or chess
+stacks. See WORKFLOW.md for verification commands.
