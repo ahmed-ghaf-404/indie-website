@@ -1,0 +1,22 @@
+.public-todos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.public-todos li {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.35rem 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px dotted #b8845b;
+}
+.todo-complete {
+  color: #756856;
+  text-decoration: line-through;
+}
+.panel--right .memo-card {
+  width: 100%;
+  max-width: 280px;
+}

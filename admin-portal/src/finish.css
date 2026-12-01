@@ -1,0 +1,136 @@
+/* The private writing desk shares the public journal's paper and ink palette. */
+body {
+  color: #3f3835;
+  background: #405c5f
+    repeating-linear-gradient(90deg, #ffffff04 0 1px, transparent 1px 6px);
+}
+.admin-shell {
+  background: #f4ecdb;
+  border: 1px solid #a28f79;
+  border-top: 5px solid #b59170;
+  box-shadow: 4px 4px #243f414d;
+  margin: 28px auto;
+}
+header {
+  border-color: #c5b79e;
+}
+header h1 {
+  font:
+    italic 2.5rem/1.2 Georgia,
+    "Times New Roman",
+    serif;
+  color: #754c60;
+}
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #754c60;
+  font-weight: normal;
+}
+h2 {
+  font-size: 1.6rem;
+}
+h3 {
+  font-size: 1.25rem;
+}
+.eyebrow {
+  color: #345a50;
+  letter-spacing: 1px;
+}
+nav {
+  border-bottom: 1px dotted #a28f79;
+  padding-bottom: 12px;
+}
+button {
+  border: 1px solid #a28f79;
+  background: #e9dfc8;
+  box-shadow: inset 1px 1px #fff9eb;
+  color: #28575b;
+}
+button:hover {
+  background: #d6dfcc;
+}
+nav button[aria-pressed="true"] {
+  background: #526e68;
+  color: #fff9eb;
+  border-color: #405c5f;
+  box-shadow: none;
+}
+.save-bar {
+  background: #dce4d3;
+  border: 1px solid #a5b29a;
+  font-size: 0.875rem;
+}
+.save-bar button {
+  background: #fff9eb;
+}
+input,
+textarea,
+select {
+  background-color: #fffaf0;
+  border-color: #b4a58b;
+  color: #3f3835;
+  border-radius: 0;
+}
+input:disabled {
+  background: #e7dfd1;
+  color: #65594c;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #526e68;
+}
+a {
+  color: #28575b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:visited {
+  color: #754c60;
+}
+.markdown {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(1.52rem - 1px),
+    #c4d4cf44 calc(1.52rem - 1px) 1.52rem
+  );
+}
+.album-editor {
+  background: #edf0e2;
+  border: 1px solid #a5b29a;
+}
+.album-editor summary {
+  color: #345a50;
+  font-weight: bold;
+  cursor: pointer;
+}
+.photo-grid article {
+  background: #fff9eb;
+  border-color: #b8aa95;
+  box-shadow: 2px 2px #b8aa9555;
+}
+.photo-grid article:nth-child(even) {
+  background: #f2e3df;
+}
+.error {
+  background: #f0d8d8;
+  border-left: 3px solid #97636c;
+}
+.success {
+  background: #dce8d7;
+  border-left: 3px solid #526e68;
+}
+:focus-visible {
+  outline-color: #754c60;
+}
+@media (max-width: 600px) {
+  .admin-shell {
+    margin: 10px;
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+  .save-bar a {
+    margin-left: 0;
+  }
+}

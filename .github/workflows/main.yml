@@ -1,109 +1,62 @@
-name: Build & Deploy to Pi
+name: Validate and deploy to Pi
 
 on:
   push:
-    branches:
-      - "release/*"
+    branches: ["release/*"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: indie-website-deploy
+  cancel-in-progress: false
+
 jobs:
-  # -----------------------------
-  # Checkout stage (always first)
-  # -----------------------------
-  checkout:
+  validate-and-deploy:
     runs-on: self-hosted
-    outputs:
-      commit_ref: ${{ steps.get_ref.outputs.ref }}
     steps:
-      - uses: actions/checkout@v3
-        id: get_ref
-
-  # -----------------------------
-  # Frontend build stage
-  # -----------------------------
-  build-frontend:
-    runs-on: self-hosted
-    needs: checkout
-    continue-on-error: false # if frontend fails, stop this job
-    steps:
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
         with:
-          node-version: 20
-
-      - name: Install frontend dependencies
+          persist-credentials: false
+          clean: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            react-frontend/package-lock.json
+            admin-portal/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check public frontend
+        working-directory: react-frontend
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
-          npm install
-
-      - name: Build frontend
-        run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/react-frontend
+          npm ci --no-audit --no-fund
+          npm test
           npm run build
-
-  # -----------------------------
-  # Admin portal build stage
-  # -----------------------------
-  build-admin:
-    runs-on: self-hosted
-    needs: checkout
-    continue-on-error: true # optional: if admin build fails, continue with deploy
-    steps:
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 20
-
-      - name: Install Admin Portal dependencies
+      - name: Check admin portal
+        working-directory: admin-portal
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
-          npm install
-
-      - name: Build Admin Portal
-        run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/admin-portal
+          npm ci --no-audit --no-fund
           npm run build
-
-  # -----------------------------
-  # Backend setup stage
-  # -----------------------------
-  build-backend:
-    runs-on: self-hosted
-    needs: checkout
-    steps:
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: 3.11
-
-      - name: Install backend dependencies
+      - name: Check API
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website/fastapi
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-  # -----------------------------
-  # Deploy stage
-  # -----------------------------
-  deploy:
-    runs-on: self-hosted
-    needs: [build-frontend, build-admin, build-backend]
-    steps:
-      - name: Deploy locally
+          python -m pip install -r fastapi/requirements-dev.txt
+          python -m unittest discover -s fastapi/tests -v
+      - name: Build and deploy the validated checkout
+        env:
+          PI_APP_PATH: ${{ secrets.PI_APP_PATH }}
+        shell: bash
         run: |
-          cd ${{ secrets.PI_APP_PATH }}/indie_website
-          git fetch --all
-          git reset --hard origin/${{ github.ref_name }}
-
-          # Backend venv
-          if [ ! -d "fastapi/venv" ]; then
-            python3 -m venv fastapi/venv
-          else
-            # Ensure venv uses system libs (optional)
-            python3 -m venv --upgrade-deps fastapi/venv
-          fi
-          source fastapi/venv/bin/activate
-          pip freeze > fastapi/requirements.txt
-          pip install -r fastapi/requirements.txt
-
-          docker-compose up -d --build --remove-orphans
+          set -euo pipefail
+          : "${PI_APP_PATH:?Set the PI_APP_PATH repository secret first}"
+          deploy_dir="${PI_APP_PATH%/}/indie_website"
+          export API_ENV_FILE="$deploy_dir/fastapi/.env"
+          test -f "$API_ENV_FILE" || { echo "Create fastapi/.env in the persistent deployment directory first."; exit 1; }
+          # Retain the old deployment directory's Compose project/volume names.
+          project="$(basename "$deploy_dir")"
+          docker compose --project-name "$project" config --quiet
+          docker compose --project-name "$project" build
+          docker compose --project-name "$project" up -d --remove-orphans --wait --wait-timeout 180

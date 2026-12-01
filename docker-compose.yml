@@ -6,10 +6,15 @@ networks:
   frontend:
     driver: bridge
 
-
 services:
   react-app:
-    build: ./react-frontend
+    build:
+      context: ./react-frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+    depends_on:
+      fastapi:
+        condition: service_healthy
     container_name: react
     ports:
       - "3000:3000"
@@ -20,9 +25,12 @@ services:
 
   admin-portal:
     build: ./admin-portal
+    depends_on:
+      fastapi:
+        condition: service_healthy
     container_name: admin-portal
-    ports: 
-      - "3001:3001"
+    ports:
+      - "127.0.0.1:3001:3001"
     networks:
       - frontend
       - backend
@@ -36,5 +44,13 @@ services:
     networks:
       - backend
     env_file:
-      - ./fastapi/.env
+      - ${API_ENV_FILE:-./fastapi/.env}
+    environment:
+      ALBUM_DATA_DIR: /app/data/album
+    volumes:
+      - album-data:/app/data/album
+    restart: unless-stopped
     command: uvicorn main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  album-data:

@@ -1,0 +1,432 @@
+/* Personal-web references: CSS Zen Garden /001 and archived GeoCities journals.
+   Original styling: paper, colored index tabs, compact columns, ink and rules. */
+:root {
+  --paper: #f4ecdb;
+  --paper-dark: #dfd1b8;
+  --border: #a28f79;
+  --accent: #754c60;
+  --text: #3f3835;
+  --highlight: #fff9eb;
+  --shadow: #334b4d55;
+  --ink-teal: #28575b;
+  --ink-plum: #754c60;
+  --sage: #d6dfcc;
+  --rose: #ead0cf;
+}
+body {
+  color: var(--text);
+  background: #405c5f;
+}
+a {
+  color: var(--ink-teal);
+  text-underline-offset: 3px;
+}
+a:visited {
+  color: var(--ink-plum);
+}
+a:hover {
+  color: #543748;
+}
+.background {
+  padding: 28px 20px 40px;
+  background-color: #405c5f;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffffff04 0 1px,
+    transparent 1px 6px
+  );
+}
+.site-shell {
+  max-width: 1180px;
+  margin: auto;
+  gap: 12px;
+  grid-template-columns: 230px minmax(0, 1fr) 210px;
+  align-items: start;
+}
+.site-header {
+  grid-column: 1 / -1;
+  padding: 0;
+  background: #f4ecdb;
+  color: var(--text);
+  border: 1px solid #a28f79;
+  border-top: 5px solid #b59170;
+  box-shadow: 3px 3px #243f414d;
+  text-align: left;
+  letter-spacing: normal;
+}
+.site-masthead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 20px 24px 18px;
+  border-bottom: 1px dotted #a28f79;
+}
+.site-name {
+  font:
+    italic 2.7rem/1.1 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -1px;
+  color: #754c60;
+}
+.site-description {
+  display: flex;
+  font:
+    2.1rem/1.5 "Courier New",
+    monospace;
+  color: #526b62;
+}
+.nav {
+  justify-content: flex-start;
+  padding: 0 14px;
+  background: #e5d9c2;
+}
+.nav ul {
+  gap: 0;
+  justify-content: flex-start;
+}
+.nav a {
+  font:
+    1rem/1.4 "Courier New",
+    monospace;
+  padding: 8px 16px;
+  border-right: 1px dotted #ab9b83;
+  text-decoration: underline;
+}
+.nav li:hover {
+  background: #d5decd;
+}
+.nav a.active {
+  color: #fff9eb;
+  background: #526e68;
+  text-decoration: none;
+}
+.panel {
+  border: 1px solid #9d9381;
+  box-shadow: 3px 3px #233e4140;
+  backdrop-filter: none;
+}
+.panel-title {
+  padding: 6px 10px;
+  color: #fdf6e7;
+  background: #526e68;
+  font:
+    0.875rem/1.3 "Courier New",
+    monospace;
+  letter-spacing: 1px;
+  text-align: left;
+}
+.panel--left {
+  background: #dce3d3;
+}
+.panel--main {
+  background: #f4ecdb;
+}
+.panel--right {
+  background: #e7d3d0;
+}
+.panel--main .panel-title {
+  background: #7c5969;
+}
+.panel--right .panel-title {
+  background: #8b6667;
+}
+.panel-content--left {
+  padding: 12px;
+  gap: 14px;
+}
+.panel-content--right {
+  padding: 12px;
+  gap: 14px;
+}
+.home-page {
+  padding: 26px 30px;
+  font:
+    1.0625rem/1.8 Georgia,
+    "Times New Roman",
+    serif;
+  background: #f4ecdb;
+}
+.home-page h1 {
+  font:
+    normal 2rem/1.2 Georgia,
+    serif;
+  color: #754c60;
+  margin: 0 0 20px;
+  border-bottom: 3px double #c5b79e;
+  padding-bottom: 12px;
+}
+.home-page h2 {
+  font:
+    italic 1.5rem Georgia,
+    serif;
+  color: #526b62;
+}
+.home-page h3 {
+  font:
+    1.125rem Georgia,
+    serif;
+  color: #754c60;
+}
+.home-page img {
+  max-width: min(100%, 260px);
+  height: auto;
+  padding: 4px;
+  background: #fff9eb;
+  border: 1px solid #a28f79;
+}
+.home-calendar-card {
+  background: #eee0bd;
+  color: #564638;
+  border: 1px solid #b29b78;
+  border-radius: 3px;
+  box-shadow: 2px 2px #82978155;
+}
+.home-calendar-card::after {
+  border-width: 1px;
+  border-radius: 0;
+}
+.calendar-title {
+  color: #7b5548;
+}
+.home-calendar-card .react-calendar {
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff8e449;
+}
+.home-calendar-card .react-calendar__tile {
+  border-radius: 0;
+}
+.home-calendar-card .react-calendar__tile--active {
+  background: #526e68;
+  color: #fff9eb;
+}
+.memo-card {
+  background: #f3e2d6;
+  color: #53413c;
+  border: 1px solid #b39a90;
+  border-radius: 3px;
+  box-shadow: 2px 2px #ab8a8540;
+  animation: none;
+}
+.memo-card::after {
+  border-width: 1px;
+  border-radius: 0;
+}
+.memo-header {
+  color: #754c60;
+  font-size: 0.875rem;
+}
+.journal-page,
+.journal-archive {
+  --paper: #f4ecdb;
+  --paper-dark: #e1d9c6;
+  --border: #a28f79;
+  --accent: #754c60;
+  --text: #3f3835;
+  --highlight: #fff9eb;
+  border-radius: 0;
+  box-shadow: none;
+}
+.journal-page {
+  border: 0;
+  max-width: none;
+  font:
+    1.0625rem/1.8 Georgia,
+    "Times New Roman",
+    serif;
+  padding: 24px 28px 28px 36px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 19px,
+      #cda3a055 19px 20px,
+      transparent 20px
+    ),
+    #f4ecdb;
+}
+.journal-page::after {
+  display: none;
+}
+.journal-title {
+  font:
+    normal 2rem/1.25 Georgia,
+    serif;
+  text-align: left;
+  color: #754c60;
+  border-color: #c5b79e;
+}
+.journal-post {
+  background: #fff9eb;
+  border: 1px solid #c4b69f;
+  border-left: 3px solid #a9b69b;
+  box-shadow: 2px 2px #cbbda449;
+  margin: 18px 0;
+  padding: 16px 18px;
+}
+.journal-post:nth-of-type(3n + 2) {
+  background: #e8eddf;
+  border-left-color: #9aafa0;
+}
+.journal-post:nth-of-type(3n) {
+  background: #f2e3df;
+  border-left-color: #bd969d;
+}
+.journal-post h2 {
+  font:
+    italic 1.5rem/1.3 Georgia,
+    serif;
+}
+.journal-date {
+  color: #67574a;
+  font:
+    0.875rem/1.5 "Courier New",
+    monospace;
+  border-bottom: 1px dotted #c5b79e;
+  padding-bottom: 6px;
+}
+.journal-body {
+  background: none;
+}
+.journal-body h2,
+.journal-body h3 {
+  font-family: Georgia, serif;
+}
+.journal-archive {
+  background: #edf0e2;
+  padding: 14px;
+  border: 1px solid #a5b29a;
+}
+.journal-archive::after {
+  inset: 4px;
+  border-width: 1px;
+  border-color: #c2c9b3;
+  border-radius: 0;
+}
+.journal-archive h2 {
+  font:
+    italic 1.35rem/1.25 Georgia,
+    serif;
+  transform: none;
+  background: #e6cace;
+  color: #664354;
+  border: 1px solid #bb969d;
+  margin-bottom: 8px;
+  padding: 6px;
+}
+.archive-caption {
+  font-size: 0.875rem;
+  color: #56634f;
+}
+.archive-year > summary {
+  background: #d1ddcb;
+}
+.archive-month > summary {
+  background: #e9dfc5;
+}
+.archive-year > summary,
+.archive-month > summary {
+  color: #345a50;
+}
+.archive-entries a[aria-current="page"] {
+  background: #ead0cf;
+  color: #633b56;
+}
+.journal-post > p:last-child a {
+  font:
+    0.875rem/1.4 "Courier New",
+    monospace;
+  border: 1px solid #a28f79;
+  background: #ece2cd;
+  box-shadow: inset 1px 1px #fff9eb;
+}
+.album-page {
+  background: #f4ecdb;
+  padding: 24px;
+}
+.album-header {
+  border-color: #c5b79e;
+}
+.album-header h1 {
+  font:
+    italic 2rem Georgia,
+    serif;
+  color: #754c60;
+}
+.album-entry {
+  border-color: #b8aa95;
+  box-shadow: 2px 2px #b8aa9555;
+}
+.album-entry h2,
+.album-empty h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #754c60;
+}
+.album-photo-nav button {
+  border: 1px solid #a28f79;
+  background: #e7dfcd;
+  color: #28575b;
+}
+.album-empty {
+  background: #e8eddf;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px dashed #754c60;
+  outline-offset: 3px;
+}
+@media (max-width: 1050px) {
+  .site-shell {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .panel--right {
+    grid-column: 1 / -1;
+  }
+  .panel-content--right {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .background {
+    padding: 12px 10px 24px;
+  }
+  .site-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-header,
+  .panel--right {
+    grid-column: 1;
+  }
+  .site-masthead {
+    padding: 16px;
+    gap: 6px;
+  }
+  .site-name {
+    font-size: 2.2rem;
+  }
+  .site-description {
+    width: 100%;
+  }
+  .nav {
+    padding: 0;
+  }
+  .nav a {
+    padding: 8px 12px;
+  }
+  .home-page,
+  .journal-page {
+    padding: 20px;
+  }
+  .journal-title,
+  .home-page h1 {
+    font-size: 1.7rem;
+  }
+  .panel-content--right {
+    flex-direction: column;
+  }
+}
