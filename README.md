@@ -42,10 +42,21 @@ saved content is intentional.
 
 ## Release workflow
 
-Pushes to `release/*` or manual runs validate both frontends and the API before
-building/deploying on the self-hosted Pi runner. Admin build failures block release.
-Set the existing `PI_APP_PATH` repository secret. The runner reads persistent
-settings from `$PI_APP_PATH/indie_website/fastapi/.env`, deploys the validated
-checkout, and preserves the Compose project name `indie_website`. It does not
-reset the server checkout, rewrite requirements, or remove the data volume.
-See `WORKFLOW.md` before changing a deployment's project name or moving data.
+Pushes to `release/*` or manual workflow runs validate both frontends and the API
+on GitHub-hosted Ubuntu runners, then deploy to the VPS over SSH. Docker images
+are built on the VPS so its CPU architecture is used automatically.
+
+Configure `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS` and
+`VPS_DEPLOY_PATH` repository secrets; `VPS_PORT` is optional (defaults to 22).
+The `VPS_COMPOSE_PROJECT` repository variable defaults to `indie_website` and
+must match an existing deployment if its data volume is to be reused.
+
+The VPS needs Bash, rsync, Docker, Compose v2 (`up --wait`), and a deploy user
+allowed to use Docker and write to the deployment directory. Keep the API's
+persistent settings at `$VPS_DEPLOY_PATH/shared/fastapi.env`.
+
+Each commit is uploaded to a separate `releases/<commit>` directory. The script
+builds images, updates containers, waits for health checks, then updates the
+`current` symlink. It does not reset a server Git checkout or remove data volumes.
+A failed health check reports failure but does not automatically roll back running
+containers. See `WORKFLOW.md` for setup, daily editing and recovery.

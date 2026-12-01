@@ -1,4 +1,4 @@
-name: Validate and deploy to Pi
+name: Validate and deploy to VPS
 
 on:
   push:
@@ -14,12 +14,11 @@ concurrency:
 
 jobs:
   validate-and-deploy:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          clean: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -45,18 +44,13 @@ jobs:
         run: |
           python -m pip install -r fastapi/requirements-dev.txt
           python -m unittest discover -s fastapi/tests -v
-      - name: Build and deploy the validated checkout
+      - name: Deploy validated source to VPS over SSH
         env:
-          PI_APP_PATH: ${{ secrets.PI_APP_PATH }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          : "${PI_APP_PATH:?Set the PI_APP_PATH repository secret first}"
-          deploy_dir="${PI_APP_PATH%/}/indie_website"
-          export API_ENV_FILE="$deploy_dir/fastapi/.env"
-          test -f "$API_ENV_FILE" || { echo "Create fastapi/.env in the persistent deployment directory first."; exit 1; }
-          # Retain the old deployment directory's Compose project/volume names.
-          project="$(basename "$deploy_dir")"
-          docker compose --project-name "$project" config --quiet
-          docker compose --project-name "$project" build
-          docker compose --project-name "$project" up -d --remove-orphans --wait --wait-timeout 180
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
+          VPS_COMPOSE_PROJECT: ${{ vars.VPS_COMPOSE_PROJECT || 'indie_website' }}
+        run: bash scripts/deploy-vps.sh

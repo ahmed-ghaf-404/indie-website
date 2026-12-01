@@ -75,10 +75,77 @@ Run `make test PYTHON=fastapi/venv/bin/python` and `make check-config` before
 pushing. Production containers install only runtime requirements and exclude
 local environments, dependencies, build outputs, databases and uploaded data.
 
-Release CI requires a self-hosted runner with Docker Compose v2 (`up --wait`),
-Node/Python setup support, and the `PI_APP_PATH` repository secret. Keep the live
-API environment file at `$PI_APP_PATH/indie_website/fastapi/.env`, outside the
-runner's disposable checkout. CI explicitly uses that file through `API_ENV_FILE`.
-It preserves the Compose project name derived from `indie_website`; the named
-volume is reused across releases. If your existing project name is different,
-adjust the workflow's `project` value to that existing name before deploying.
+## VPS deployment from GitHub
+
+The workflow runs on GitHub-hosted Ubuntu; a self-hosted runner is not needed.
+Pushes to `release/*` and manual workflow runs trigger checks followed by SSH
+deployment. `PI_APP_PATH` is no longer used.
+
+### Set up the VPS once
+
+1. Install Docker Engine with the Compose v2 plugin and rsync. The server must
+   have Bash, disk space for images/releases, and outbound access to package and
+   container registries. No host Node.js or Python installation is required.
+2. Create or select a deploy user allowed to use Docker and write to your chosen
+   directory, for example `/opt/indie-website`. Docker access grants broad host
+   privileges; use a dedicated SSH key for this deployment account.
+3. Add the deployment public key to that user's `~/.ssh/authorized_keys`. Store
+   the corresponding private key as the GitHub secret `VPS_SSH_KEY`. Use a
+   dedicated CI key that can be loaded non-interactively (no passphrase), not
+   your personal SSH key.
+4. Create `/opt/indie-website/shared/fastapi.env` on the server, containing at least
+   `ADMIN_WRITE_KEY=<your-long-random-secret>`. Restrict it to the deploy user
+   (`chmod 600`). Keep real settings on the server, outside release directories.
+5. Confirm the VPS SSH host key fingerprint using the provider console or another
+   trusted channel. Add the matching known_hosts line to `VPS_KNOWN_HOSTS`.
+   For a custom port the entry uses `[hostname]:port`. Host-key checking is strict;
+   collecting a key with ssh-keyscan alone is not verification.
+6. Point your HTTPS reverse proxy at public port 3000. Admin port 3001 and API
+   port 8000 remain localhost-only. Use an SSH tunnel to access the admin portal.
+
+### GitHub repository configuration
+
+In Settings → Secrets and variables → Actions, add these repository secrets:
+
+| Secret | Value |
+| --- | --- |
+| `VPS_HOST` | VPS IPv4 address or hostname |
+| `VPS_USER` | Deployment SSH username |
+| `VPS_SSH_KEY` | Dedicated deployment private SSH key |
+| `VPS_KNOWN_HOSTS` | Verified SSH known_hosts entry for the server |
+| `VPS_DEPLOY_PATH` | Full directory path, e.g. `/opt/indie-website` (no spaces) |
+| `VPS_PORT` | Optional SSH port; defaults to `22` |
+
+Set repository **variable** `VPS_COMPOSE_PROJECT` only if needed. Its default is
+`indie_website`. Reuse your current Compose project name for an existing VPS
+installation so the saved data volume is reused. An empty new VPS starts with
+seed content; moving from the Pi also requires transferring the old data volume
+and environment settings—pushing source does not transfer photos or journal edits.
+
+### Release and verify
+
+Push the release branch using the same Git commands as before. GitHub first runs
+both frontend builds and all API/public tests. Only then does it upload source,
+build on the VPS, update containers and wait for health checks. The script uses
+versioned folders and does not delete old releases automatically. Failed health
+checks do not automatically roll back running containers.
+
+After success, check your public HTTPS URL, then open the admin tunnel:
+
+```sh
+ssh -L 3001:127.0.0.1:3001 deploy@your-vps
+```
+
+Use `-p YOUR_PORT` if SSH uses a different port. Open http://localhost:3001 and
+unlock with the admin key from the server's `shared/fastapi.env`.
+
+The latest successful release is `$VPS_DEPLOY_PATH/current`. To inspect logs:
+
+```sh
+cd /opt/indie-website/current
+API_ENV_FILE=/opt/indie-website/shared/fastapi.env docker compose -p indie_website logs --tail=100
+```
+
+For rollback, choose a previous `releases/<commit>` folder and rebuild/start it
+using the same `API_ENV_FILE` and Compose project name. Content remains in the
+shared volume; back it up separately from release source folders.
